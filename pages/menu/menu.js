@@ -83,7 +83,12 @@ Page({
         .orderBy('createdAt', 'desc')
         .get();
       
-      const newDishes = res.data;
+      // 处理图片 URL，确保有效
+      const newDishes = res.data.map(dish => ({
+        ...dish,
+        // 如果没有图片，使用默认占位图
+        image: dish.image || '/images/default-dish.png'
+      }));
       
       this.setData({
         dishes: refresh ? newDishes : [...this.data.dishes, ...newDishes],
@@ -213,5 +218,15 @@ Page({
         }
       }
     });
+  },
+
+  // 图片加载失败处理
+  onImageError(e) {
+    const { index } = e.currentTarget.dataset;
+    const dishes = this.data.dishes;
+    if (dishes[index]) {
+      dishes[index].image = '/images/default-dish.png';
+      this.setData({ dishes });
+    }
   }
 });

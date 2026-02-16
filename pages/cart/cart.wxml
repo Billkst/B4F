@@ -1,24 +1,121 @@
-<view class="cart-container">
-  <view class="cart-header">
-    <text class="title">购物车</text>
+<!-- @file pages/cart/cart.wxml -->
+<!-- @desc 购物车页面 - 购物车管理与结算 -->
+
+<view class="container">
+  <!-- 顶部标题栏 -->
+  <view class="header">
+    <view class="header-content">
+      <text class="title">购物车</text>
+      <text wx:if="{{!isEmpty}}" class="subtitle">共 {{totalCount}} 件商品</text>
+    </view>
+    <view 
+      wx:if="{{!isEmpty}}"
+      class="clear-btn"
+      bindtap="clearCart"
+    >
+      <text class="clear-text">清空</text>
+    </view>
   </view>
   
-  <view class="cart-list">
-    <block wx:if="{{cartItems.length > 0}}">
-      <view wx:for="{{cartItems}}" wx:key="dishId" class="cart-item">
-        <!-- TODO: 购物车商品卡片 -->
+  <!-- 空状态 -->
+  <view wx:if="{{isEmpty}}" class="empty-state">
+    <view class="empty-icon">
+      <text class="icon">🛒</text>
+    </view>
+    <text class="empty-title">购物车还是空的</text>
+    <text class="empty-desc">快去挑选心仪的美食吧~</text>
+    <button class="shop-btn" bindtap="goShopping">去逛逛</button>
+  </view>
+  
+  <!-- 购物车列表 -->
+  <scroll-view 
+    wx:else
+    class="cart-list"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+  >
+    <view 
+      wx:for="{{cartItems}}"
+      wx:key="dishId"
+      class="cart-item"
+      bindlongpress="onLongPressDelete"
+      data-id="{{item.dishId}}"
+      data-name="{{item.name}}"
+    >
+      <!-- 商品图片 -->
+      <image 
+        class="item-image"
+        src="{{item.image}}"
+        mode="aspectFill"
+        lazy-load
+      />
+      
+      <!-- 商品信息 -->
+      <view class="item-info">
+        <text class="item-name">{{item.name}}</text>
+        <text class="item-price">
+          <text class="symbol">¥</text>{{item.price}}
+        </text>
       </view>
-    </block>
-    <view wx:else class="empty-state">
-      <text>购物车是空的</text>
+      
+      <!-- 数量控制 -->
+      <view class="quantity-control">
+        <view 
+          class="btn minus {{item.quantity <= 1 ? 'disabled' : ''}}"
+          bindtap="changeQuantity"
+          data-id="{{item.dishId}}"
+          data-delta="-1"
+        >
+          <text class="icon">−</text>
+        </view>
+        
+        <input 
+          class="quantity-input"
+          type="number"
+          value="{{item.quantity}}"
+          bindblur="onQuantityInput"
+          data-id="{{item.dishId}}"
+        />
+        
+        <view 
+          class="btn plus"
+          bindtap="changeQuantity"
+          data-id="{{item.dishId}}"
+          data-delta="1"
+        >
+          <text class="icon">+</text>
+        </view>
+      </view>
+      
+      <!-- 小计 -->
+      <view class="item-subtotal">
+        <text class="subtotal-price">
+          <text class="symbol">¥</text>{{item.price * item.quantity}}
+        </text>
+      </view>
     </view>
-  </view>
+    
+    <!-- 底部提示 -->
+    <view class="list-footer">
+      <text class="tip">~ 已经到底啦 ~</text>
+    </view>
+  </scroll-view>
   
-  <view class="cart-footer" wx:if="{{cartItems.length > 0}}">
+  <!-- 底部结算栏 -->
+  <view wx:if="{{!isEmpty}}" class="bottom-bar">
     <view class="summary">
-      <text class="total-count">共 {{totalCount}} 件</text>
-      <text class="total-price">¥{{totalPrice}}</text>
+      <view class="total-row">
+        <text class="total-label">合计</text>
+        <text class="total-price">
+          <text class="symbol">¥</text>{{totalPrice}}
+        </text>
+      </view>
+      <text class="total-count">共 {{totalCount}} 件商品</text>
     </view>
-    <button class="checkout-btn" bindtap="onCheckout">去结算</button>
+    
+    <button class="checkout-btn" bindtap="onCheckout">
+      <text>去结算</text>
+    </button>
   </view>
 </view>

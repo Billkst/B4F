@@ -60,6 +60,8 @@
             src="{{item.image}}" 
             mode="aspectFill"
             lazy-load
+            binderror="onImageError"
+            data-index="{{index}}"
           />
           <view wx:if="{{item.isSurprise}}" class="surprise-badge">惊喜</view>
           <view wx:if="{{!item.isAvailable}}" class="sold-out-mask">

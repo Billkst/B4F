@@ -6,11 +6,11 @@
       "id": "gf-ordering-miniapp",
       "name": "宠女友点餐小程序",
       "description": "给女朋友做的仪式感点餐系统",
-      "status": "init",
+      "status": "in_progress",
       "priority": "high",
       "startDate": "2026-02-16",
       "targetDate": "2026-02-23",
-      "progress": 0
+      "progress": 95
     }
   ],
   "tasks": [
@@ -18,101 +18,109 @@
       "id": "T001",
       "projectId": "gf-ordering-miniapp",
       "name": "项目初始化与环境搭建",
-      "description": "创建小程序项目，配置云开发环境",
-      "status": "pending",
+      "status": "completed",
       "priority": "high",
-      "progress": 0,
+      "progress": 100,
       "dependencies": []
     },
     {
       "id": "T002",
       "projectId": "gf-ordering-miniapp",
       "name": "启动页与仪式感设计",
-      "description": "设计并实现启动页动画、文案",
-      "status": "pending",
+      "status": "completed",
       "priority": "high",
-      "progress": 0,
+      "progress": 100,
       "dependencies": ["T001"]
     },
     {
       "id": "T003",
       "projectId": "gf-ordering-miniapp",
       "name": "数据库设计与云函数搭建",
-      "description": "设计dishes/orders集合，创建云函数",
-      "status": "pending",
+      "status": "completed",
       "priority": "high",
-      "progress": 0,
+      "progress": 100,
       "dependencies": ["T001"]
     },
     {
       "id": "T004",
       "projectId": "gf-ordering-miniapp",
       "name": "菜单首页开发",
-      "description": "菜品分类浏览、搜索、卡片展示",
-      "status": "pending",
+      "status": "completed",
       "priority": "high",
-      "progress": 0,
+      "progress": 100,
       "dependencies": ["T003"]
     },
     {
       "id": "T005",
       "projectId": "gf-ordering-miniapp",
       "name": "菜品详情页开发",
-      "description": "详情展示、加购功能",
-      "status": "pending",
+      "status": "completed",
       "priority": "high",
-      "progress": 0,
+      "progress": 100,
       "dependencies": ["T004"]
     },
     {
       "id": "T006",
       "projectId": "gf-ordering-miniapp",
       "name": "购物车功能实现",
-      "description": "购物车页面、数量调整、价格计算",
-      "status": "pending",
+      "status": "completed",
       "priority": "high",
-      "progress": 0,
+      "progress": 100,
       "dependencies": ["T005"]
     },
     {
       "id": "T007",
       "projectId": "gf-ordering-miniapp",
       "name": "订单系统开发",
-      "description": "下单确认、订单列表、状态展示",
-      "status": "pending",
+      "status": "completed",
       "priority": "high",
-      "progress": 0,
+      "progress": 100,
       "dependencies": ["T006"]
     },
     {
       "id": "T008",
       "projectId": "gf-ordering-miniapp",
       "name": "管理后台开发",
-      "description": "菜品CRUD、分类管理、图片上传",
-      "status": "pending",
+      "status": "completed",
       "priority": "medium",
-      "progress": 0,
+      "progress": 100,
       "dependencies": ["T003"]
     },
     {
       "id": "T009",
       "projectId": "gf-ordering-miniapp",
       "name": "UI/UX优化与仪式感增强",
-      "description": "动效、配色、文案、交互细节",
-      "status": "pending",
+      "status": "completed",
       "priority": "high",
-      "progress": 0,
+      "progress": 100,
       "dependencies": ["T007", "T008"]
     },
     {
       "id": "T010",
       "projectId": "gf-ordering-miniapp",
-      "name": "测试与发布",
-      "description": "功能测试、体验版测试、正式发布",
-      "status": "pending",
+      "name": "云开发环境配置",
+      "status": "completed",
       "priority": "high",
-      "progress": 0,
+      "progress": 100,
       "dependencies": ["T009"]
+    },
+    {
+      "id": "T011",
+      "projectId": "gf-ordering-miniapp",
+      "name": "订单权限修复与订单管理",
+      "status": "completed",
+      "priority": "high",
+      "progress": 100,
+      "dependencies": ["T007", "T008"]
+    },
+    {
+      "id": "T012",
+      "projectId": "gf-ordering-miniapp",
+      "name": "测试与细节打磨",
+      "status": "in_progress",
+      "priority": "medium",
+      "progress": 30,
+      "dependencies": ["T011"]
     }
   ],
   "milestones": [
@@ -121,14 +129,16 @@
       "name": "MVP版本",
       "description": "核心功能可用：浏览、加购、下单",
       "targetDate": "2026-02-23",
+      "status": "completed",
       "tasks": ["T001", "T002", "T003", "T004", "T005", "T006", "T007"]
     },
     {
       "id": "V1.0",
       "name": "正式版",
-      "description": "完整功能+管理后台+优化",
+      "description": "完整功能+管理后台+订单管理+优化",
       "targetDate": "2026-02-28",
-      "tasks": ["T008", "T009", "T010"]
+      "status": "in_progress",
+      "tasks": ["T008", "T009", "T010", "T011", "T012"]
     }
   ]
 }

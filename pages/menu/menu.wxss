@@ -1,17 +1,21 @@
 /* @file pages/menu/menu.wxss */
 /* @desc 菜单首页样式 */
 
+
 .container {
   height: 100vh;
   display: flex;
   flex-direction: column;
   background: var(--bg-primary);
+  padding: 0;
+  overflow: hidden;
 }
 
 /* 搜索栏 */
 .search-bar {
   padding: 20rpx 30rpx;
   background: #fff;
+  box-sizing: border-box;
 }
 
 .search-input-wrapper {
@@ -47,8 +51,9 @@
 /* 分类标签 */
 .category-scroll {
   background: #fff;
-  padding: 0 20rpx 20rpx;
+  padding: 0 30rpx 20rpx;
   white-space: nowrap;
+  box-sizing: border-box;
 }
 
 .category-list {
@@ -89,7 +94,10 @@
 /* 菜品列表 */
 .dish-list {
   flex: 1;
-  padding: 20rpx;
+  height: 0;
+  padding: 20rpx 30rpx;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .dish-grid {

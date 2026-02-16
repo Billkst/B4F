@@ -1,5 +1,13 @@
 {
   "permissions": {
-    "openapi": []
+    "openapi": [],
+    "database": {
+      "read": true,
+      "write": true
+    },
+    "storage": {
+      "read": true,
+      "write": true
+    }
   }
 }

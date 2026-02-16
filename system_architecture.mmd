@@ -65,7 +65,9 @@ graph TB
     Cart --> |"去结算"| Order
     Order --> |"确认下单"| OrderFuncs
     
-    Admin --> |"增删改菜品"| DishFuncs
+    Admin --> |"切换模块"| Admin
+    Admin --> |"菜品CRUD"| DishFuncs
+    Admin --> |"订单管理"| OrderFuncs
     Admin --> |"上传图片"| UploadFuncs
     
     DishFuncs --> |"读写"| DishesCollection
@@ -86,3 +88,16 @@ graph TB
     RitualLayer -.->|"注入"| Menu
     RitualLayer -.->|"注入"| Order
 ```
+
+---
+
+**架构状态**: 订单管理功能添加完成 (2026-02-16)
+**实现进度**: 95%
+**已完成模块**:
+- ✅ 云函数层 (dishes/orders/upload 完整CRUD)
+- ✅ 页面层 (6个核心页面全部实现)
+- ✅ 状态管理 (购物车持久化、用户模式)
+- ✅ 仪式感层 (启动页甜言蜜语、下单庆祝动画)
+- ✅ 管理后台重构 (菜品CRUD + 订单管理双模块)
+- ✅ 用户端订单权限修复 (移除操作按钮)
+**待完成**: 测试、细节打磨

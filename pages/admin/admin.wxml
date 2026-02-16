@@ -1,25 +1,503 @@
-<view class="admin-container">
-  <view class="admin-header">
-    <text class="title">菜品管理</text>
-    <button class="add-btn" bindtap="onAddDish">+ 添加菜品</button>
+<!-- @file pages/admin/admin.wxml -->
+<!-- @desc 管理后台 - 菜品CRUD管理 -->
+
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-left">
+      <view class="back-btn" bindtap="backToMenu">
+        <text class="icon">←</text>
+      </view>
+      <text class="page-title">管理中心</text>
+    </view>
   </view>
   
-  <view class="category-section">
-    <view class="section-title">分类管理</view>
-    <button class="manage-btn" bindtap="onManageCategories">管理分类</button>
-  </view>
-  
-  <view class="dishes-section">
-    <view class="section-title">菜品列表</view>
-    <view class="dishes-list">
-      <block wx:if="{{dishes.length > 0}}">
-        <view wx:for="{{dishes}}" wx:key="_id" class="dish-item">
-          <!-- TODO: 菜品管理卡片 -->
-        </view>
-      </block>
-      <view wx:else class="empty-state">
-        <text>暂无菜品，点击添加</text>
+  <!-- 功能切换标签 -->
+  <view class="function-tabs">
+    <view 
+      class="tab-item {{currentModule === 'dishes' ? 'active' : ''}}"
+      bindtap="switchModule"
+      data-module="dishes"
+    >
+      <text class="tab-icon">🍽️</text>
+      <text class="tab-text">菜品管理</text>
+    </view>
+    <view 
+      class="tab-item {{currentModule === 'orders' ? 'active' : ''}}"
+      bindtap="switchModule"
+      data-module="orders"
+    >
+      <text class="tab-icon">📋</text>
+      <text class="tab-text">订单管理</text>
+    </view>
+    
+    <!-- 顶部操作栏 - 仅在菜品管理显示 -->
+    <view class="tab-actions" wx:if="{{currentModule === 'dishes'}}">
+      <view class="mini-icon-btn primary" bindtap="openAddModal">
+        <text class="icon">+</text>
+        <text class="text">添加</text>
       </view>
     </view>
   </view>
+  
+  <!-- ========== 菜品管理模块 ========== -->
+  <block wx:if="{{currentModule === 'dishes'}}">
+  
+  <!-- 分类筛选 + 添加按钮 -->
+  <view class="category-filter">
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="filter-scroll">
+      <view 
+        class="filter-item {{currentCategory === 'all' ? 'active' : ''}}"
+        bindtap="switchCategory"
+        data-id="all"
+      >
+        <text>全部</text>
+      </view>
+      
+      <view 
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="filter-item {{currentCategory === item.id ? 'active' : ''}}"
+        bindtap="switchCategory"
+        data-id="{{item.id}}"
+      >
+        <text class="filter-icon">{{item.icon}}</text>
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+    
+  </view>
+  
+  <!-- 菜品列表 -->
+  <scroll-view 
+    class="dishes-list"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+    bindscrolltolower="loadMore"
+  >
+    <!-- 空状态 -->
+    <view wx:if="{{dishes.length === 0 && !isLoading}}" class="empty-state">
+      <view class="empty-icon">
+        <text class="icon">🍽️</text>
+      </view>
+      <text class="empty-title">暂无菜品</text>
+      <text class="empty-desc">点击右上角按钮添加第一个菜品</text>
+    </view>
+    
+    <!-- 菜品卡片 -->
+    <view 
+      wx:for="{{dishes}}"
+      wx:key="_id"
+      class="dish-card {{item.isAvailable ? '' : 'disabled'}}"
+    >
+      <!-- 菜品左侧：图片+状态 -->
+      <view class="dish-left">
+        <image class="dish-image" src="{{item.image}}" mode="aspectFill"/>
+        <view class="status-badge {{item.isAvailable ? 'available' : 'unavailable'}}">
+          <text>{{item.isAvailable ? '上架中' : '已下架'}}</text>
+        </view>
+      </view>
+      
+      <!-- 菜品信息 -->
+      <view class="dish-info">
+        <view class="info-header">
+          <text class="dish-name">{{item.name}}</text>
+          <view wx:if="{{item.isSurprise}}" class="surprise-tag">🎁</view>
+        </view>
+        
+        <view class="info-meta">
+          <text class="dish-category">{{item.categoryName}}</text>
+          <text wx:if="{{item.orderCount}}" class="order-count">已售{{item.orderCount}}</text>
+        </view>
+        
+        <text wx:if="{{item.description}}" class="dish-desc">{{item.description}}</text>
+        
+        <view class="info-footer">
+          <text class="dish-price">
+            <text class="symbol">¥</text>{{item.formattedPrice}}
+          </text>
+        </view>
+      </view>
+      
+      <!-- 操作按钮 -->
+      <view class="dish-actions">
+        <view 
+          class="action-btn toggle-btn"
+          catchtap="toggleAvailability"
+          data-id="{{item._id}}"
+        >
+          <text>{{item.isAvailable ? '下架' : '上架'}}</text>
+        </view>
+        
+        <view 
+          class="action-btn edit-btn"
+          bindtap="openEditModal"
+          data-id="{{item._id}}"
+        >
+          <text>编辑</text>
+        </view>
+        
+        <view 
+          class="action-btn delete-btn"
+          catchtap="deleteDish"
+          data-id="{{item._id}}"
+        >
+          <text>删除</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 加载更多 -->
+    <view wx:if="{{isLoading && dishes.length > 0}}" class="loading-more">
+      <text>加载中...</text>
+    </view>
+    
+    <view wx:if="{{!hasMore && dishes.length > 0}}" class="no-more">
+      <text>~ 没有更多菜品了 ~</text>
+    </view>
+    
+    <!-- 底部间距 -->
+    <view class="bottom-space"></view>
+  </scroll-view>
+  
+  <!-- 编辑弹窗 - 居中模态框 -->
+  <view wx:if="{{showEditModal}}" class="modal-overlay" bindtap="closeEditModal">
+    <view class="modal-content" catchtap="preventBubble">
+      <!-- 弹窗头部 -->
+      <view class="modal-header">
+        <view class="modal-title-wrap">
+          <view class="modal-icon {{isEditing ? 'edit' : 'add'}}">
+            <text wx:if="{{isEditing}}">✏️</text>
+            <text wx:else>➕</text>
+          </view>
+          <text class="modal-title">{{isEditing ? '编辑菜品' : '添加新菜品'}}</text>
+        </view>
+        <view class="close-btn" bindtap="closeEditModal">
+          <text>✕</text>
+        </view>
+      </view>
+      
+      <!-- 表单内容 -->
+      <scroll-view class="modal-body" scroll-y enhanced show-scrollbar="{{false}}">
+        <!-- 图片上传区域 -->
+        <view class="form-section">
+          <text class="section-title">菜品图片</text>
+          <view class="image-upload-area" bindtap="chooseImage">
+            <block wx:if="{{tempImagePath || editForm.image}}">
+              <image class="preview-image" src="{{tempImagePath || editForm.image}}" mode="aspectFill"/>
+              <view class="image-overlay">
+                <view class="overlay-content">
+                  <text class="overlay-icon">📷</text>
+                  <text class="overlay-text">点击更换图片</text>
+                </view>
+              </view>
+            </block>
+            <view wx:else class="upload-placeholder">
+              <view class="upload-icon-wrap">
+                <text class="upload-icon">🖼️</text>
+              </view>
+              <text class="upload-text">点击上传菜品图片</text>
+              <text class="upload-hint">建议尺寸: 750x500px</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 基本信息 -->
+        <view class="form-section">
+          <text class="section-title">基本信息</text>
+          
+          <view class="form-item">
+            <view class="form-label-row">
+              <text class="form-label">菜品名称</text>
+              <text class="required-mark">*</text>
+            </view>
+            <view class="input-wrap {{editForm.name ? 'has-value' : ''}}">
+              <input 
+                class="form-input"
+                placeholder="请输入菜品名称"
+                value="{{editForm.name}}"
+                bindinput="onInputChange"
+                data-field="name"
+                maxlength="30"
+              />
+            </view>
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label-row">
+              <text class="form-label">价格</text>
+              <text class="required-mark">*</text>
+            </view>
+            <view class="input-wrap price-wrap {{editForm.price ? 'has-value' : ''}}">
+              <text class="price-symbol">¥</text>
+              <input 
+                class="form-input price-input"
+                type="digit"
+                placeholder="0.00"
+                value="{{editForm.price}}"
+                bindinput="onInputChange"
+                data-field="price"
+              />
+            </view>
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label-row">
+              <text class="form-label">菜品描述</text>
+            </view>
+            <view class="textarea-wrap {{editForm.description ? 'has-value' : ''}}">
+              <textarea 
+                class="form-textarea"
+                placeholder="请输入菜品描述（选填）"
+                value="{{editForm.description}}"
+                bindinput="onInputChange"
+                data-field="description"
+                maxlength="200"
+                auto-height
+              />
+              <text class="char-count">{{editForm.description.length || 0}}/200</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 分类选择 -->
+        <view class="form-section">
+          <text class="section-title">分类</text>
+          <view class="category-grid">
+            <view 
+              wx:for="{{categories}}"
+              wx:key="id"
+              class="category-chip {{editForm.category === item.id ? 'active' : ''}}"
+              bindtap="onCategorySelect"
+              data-id="{{item.id}}"
+            >
+              <text class="chip-icon">{{item.icon}}</text>
+              <text class="chip-text">{{item.name}}</text>
+              <view wx:if="{{editForm.category === item.id}}" class="chip-check">
+                <text>✓</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 开关选项 -->
+        <view class="form-section">
+          <text class="section-title">其他设置</text>
+          
+          <view class="toggle-item">
+            <view class="toggle-left">
+              <view class="toggle-icon surprise">
+                <text>🎁</text>
+              </view>
+              <view class="toggle-info">
+                <text class="toggle-label">惊喜菜品</text>
+                <text class="toggle-desc">展示在首页推荐位</text>
+              </view>
+            </view>
+            <switch 
+              class="toggle-switch"
+              checked="{{editForm.isSurprise}}"
+              bindchange="onSwitchChange"
+              data-field="isSurprise"
+              color="#2d8b8b"
+            />
+          </view>
+          
+          <view class="toggle-item">
+            <view class="toggle-left">
+              <view class="toggle-icon available">
+                <text>📦</text>
+              </view>
+              <view class="toggle-info">
+                <text class="toggle-label">立即上架</text>
+                <text class="toggle-desc">用户可立即看到此菜品</text>
+              </view>
+            </view>
+            <switch 
+              class="toggle-switch"
+              checked="{{editForm.isAvailable}}"
+              bindchange="onSwitchChange"
+              data-field="isAvailable"
+              color="#2d8b8b"
+            />
+          </view>
+        </view>
+        
+        <!-- 底部间距 -->
+        <view class="form-footer-space"></view>
+      </scroll-view>
+      
+      <!-- 底部按钮 -->
+      <view class="modal-footer">
+        <button 
+          class="btn btn-cancel"
+          bindtap="closeEditModal"
+        >
+          <text>取消</text>
+        </button>
+        <button 
+          class="btn btn-confirm {{isUploading ? 'loading' : ''}}"
+          bindtap="saveDish"
+          disabled="{{isUploading}}"
+        >
+          <view wx:if="{{isUploading}}" class="btn-loading">
+            <view class="spinner"></view>
+            <text>保存中...</text>
+          </view>
+          <text wx:else>{{isEditing ? '保存修改' : '添加菜品'}}</text>
+        </button>
+      </view>
+    </view>
+    </view>
+  </block>
+  
+  <!-- ========== 订单管理模块 ========== -->
+  <block wx:else>
+    <!-- 订单状态筛选 -->
+    <view class="order-filter">
+      <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="filter-scroll">
+        <view 
+          class="filter-item {{orderStatus === 'all' ? 'active' : ''}}"
+          bindtap="switchOrderStatus"
+          data-status="all"
+        >
+          <text>全部</text>
+        </view>
+        <view 
+          class="filter-item {{orderStatus === 'pending' ? 'active' : ''}}"
+          bindtap="switchOrderStatus"
+          data-status="pending"
+        >
+          <text>待确认</text>
+        </view>
+        <view 
+          class="filter-item {{orderStatus === 'confirmed' ? 'active' : ''}}"
+          bindtap="switchOrderStatus"
+          data-status="confirmed"
+        >
+          <text>进行中</text>
+        </view>
+        <view 
+          class="filter-item {{orderStatus === 'completed' ? 'active' : ''}}"
+          bindtap="switchOrderStatus"
+          data-status="completed"
+        >
+          <text>已完成</text>
+        </view>
+        <view 
+          class="filter-item {{orderStatus === 'cancelled' ? 'active' : ''}}"
+          bindtap="switchOrderStatus"
+          data-status="cancelled"
+        >
+          <text>已取消</text>
+        </view>
+      </scroll-view>
+    </view>
+    
+    <!-- 订单列表 -->
+    <scroll-view 
+      class="orders-list"
+      scroll-y
+      enhanced
+      show-scrollbar="{{false}}"
+      bindscrolltolower="loadMoreOrders"
+    >
+      <!-- 空状态 -->
+      <view wx:if="{{orders.length === 0 && !isLoadingOrders}}" class="empty-state">
+        <view class="empty-icon">
+          <text class="icon">📋</text>
+        </view>
+        <text class="empty-title">暂无订单</text>
+        <text class="empty-desc">用户下单后将在这里显示</text>
+      </view>
+      
+      <!-- 订单卡片 -->
+      <view 
+        wx:for="{{orders}}"
+        wx:key="_id"
+        class="order-card"
+      >
+        <!-- 订单头部 -->
+        <view class="order-header">
+          <text class="order-time">{{item.createTime}}</text>
+          <text class="order-status {{item.status}}" style="color: {{item.statusColor}}">
+            {{item.statusText}}
+          </text>
+        </view>
+        
+        <!-- 订单商品 -->
+        <view class="order-goods">
+          <view wx:for="{{item.items}}" wx:key="dishId" wx:for-item="goods" class="goods-item">
+            <image class="goods-image" src="{{goods.image}}" mode="aspectFill"/>
+            <view class="goods-info">
+              <text class="goods-name">{{goods.name}}</text>
+              <text class="goods-price">¥{{goods.price}} x{{goods.quantity}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 订单底部 -->
+        <view class="order-footer">
+          <view class="order-total">
+            <text class="total-label">共{{item.items.length}}件 实付:</text>
+            <text class="total-amount">
+              <text class="symbol">¥</text>{{item.totalPrice}}
+            </text>
+          </view>
+          
+          <!-- 操作按钮 -->
+          <view class="order-actions">
+            <button 
+              wx:if="{{item.status === 'pending'}}"
+              class="action-btn primary"
+              catchtap="updateOrderStatus"
+              data-id="{{item._id}}"
+              data-status="confirmed"
+            >
+              确认
+            </button>
+            
+            <button 
+              wx:if="{{item.status === 'confirmed'}}"
+              class="action-btn primary"
+              catchtap="updateOrderStatus"
+              data-id="{{item._id}}"
+              data-status="completed"
+            >
+              完成
+            </button>
+            
+            <button 
+              wx:if="{{item.status === 'pending' || item.status === 'confirmed'}}"
+              class="action-btn danger"
+              catchtap="updateOrderStatus"
+              data-id="{{item._id}}"
+              data-status="cancelled"
+            >
+              取消
+            </button>
+          </view>
+        </view>
+        
+        <!-- 备注 -->
+        <view wx:if="{{item.remark}}" class="order-remark">
+          <text class="remark-label">备注:</text>
+          <text class="remark-content">{{item.remark}}</text>
+        </view>
+      </view>
+      
+      <!-- 加载更多 -->
+      <view wx:if="{{isLoadingOrders && orders.length > 0}}" class="loading-more">
+        <text>加载中...</text>
+      </view>
+      
+      <view wx:if="{{!hasMoreOrders && orders.length > 0}}" class="no-more">
+        <text>~ 没有更多订单了 ~</text>
+      </view>
+      
+      <!-- 底部间距 -->
+      <view class="bottom-space"></view>
+    </scroll-view>
+  </block>
 </view>
