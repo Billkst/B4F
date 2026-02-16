@@ -1,0 +1,16 @@
+/** @file components/cart-bar/cart-bar.wxml
+ * @desc 购物车悬浮栏组件模板
+ * @author AI_Architect
+ * @date 2026-02-16
+ */
+
+<view class="cart-bar" bindtap="onTap" wx:if="{{count > 0}}">
+  <view class="cart-icon">
+    <text class="icon">🛒</text>
+    <view class="badge" wx:if="{{count > 0}}">{{count}}</view>
+  </view>
+  <view class="cart-info">
+    <text class="total-price">¥{{totalPrice}}</text>
+  </view>
+  <view class="checkout-hint">点击去结算</view>
+</view>

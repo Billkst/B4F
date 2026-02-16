@@ -1,0 +1,38 @@
+<!-- @file pages/splash/splash.wxml -->
+<!-- @desc 启动页 - 仪式感入口 -->
+<!-- @author AI_Architect -->
+<!-- @date 2026-02-16 -->
+
+<view class="splash-container">
+  <!-- 背景动画 -->
+  <view class="bg-hearts">
+    <view class="heart heart-1">💕</view>
+    <view class="heart heart-2">💖</view>
+    <view class="heart heart-3">💗</view>
+    <view class="heart heart-4">💝</view>
+    <view class="heart heart-5">💘</view>
+  </view>
+  
+  <!-- 主要内容 -->
+  <view class="content {{showContent ? 'show' : ''}}">
+    <view class="logo-wrapper">
+      <view class="logo-ring ring-1"></view>
+      <view class="logo-ring ring-2"></view>
+      <view class="logo">🍽️</view>
+    </view>
+    
+    <view class="title-wrapper">
+      <text class="title">宠女友点餐</text>
+      <text class="subtitle">每一餐都是爱的表达</text>
+    </view>
+    
+    <view class="love-message">
+      <text class="message-text">{{loveMessage}}</text>
+    </view>
+  </view>
+  
+  <!-- 底部提示 -->
+  <view class="footer {{showFooter ? 'show' : ''}}">
+    <text class="footer-text">为最美的你精心准备</text>
+  </view>
+</view>

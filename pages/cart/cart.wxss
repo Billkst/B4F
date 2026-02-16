@@ -1,0 +1,52 @@
+/** @file pages/cart/cart.wxss
+ * @desc 购物车页面样式
+ * @author AI_Architect
+ * @date 2026-02-16
+ */
+
+.cart-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+
+.cart-header {
+  padding: 30rpx;
+  background-color: #fff;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.cart-list {
+  padding: 20rpx;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+}
+
+.cart-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  padding: 20rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1rpx solid #eee;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+.checkout-btn {
+  background-color: #ff6b6b;
+  color: #fff;
+  padding: 20rpx 60rpx;
+  border-radius: 40rpx;
+}

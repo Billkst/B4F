@@ -1,0 +1,17 @@
+/** @file components/dish-card/dish-card.wxml
+ * @desc 菜品卡片组件模板
+ * @author AI_Architect
+ * @date 2026-02-16
+ */
+
+<view class="dish-card" bindtap="onTap">
+  <image class="dish-image" src="{{dish.image}}" mode="aspectFill" lazy-load></image>
+  <view class="dish-info">
+    <text class="dish-name">{{dish.name}}</text>
+    <text class="dish-desc" wx:if="{{dish.description}}">{{dish.description}}</text>
+    <view class="dish-footer">
+      <text class="dish-price">¥{{dish.price}}</text>
+      <view class="add-btn" catchtap="onAddToCart">+</view>
+    </view>
+  </view>
+</view>

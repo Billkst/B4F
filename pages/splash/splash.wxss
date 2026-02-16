@@ -1,0 +1,177 @@
+/* @file pages/splash/splash.wxss */
+/* @desc 启动页样式 - 仪式感设计 */
+
+.splash-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #FFF5F5 0%, #FFE8E8 50%, #FFF0F0 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 背景爱心动画 */
+.bg-hearts {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  font-size: 40rpx;
+  opacity: 0.3;
+  animation: float 6s ease-in-out infinite;
+}
+
+.heart-1 { top: 10%; left: 10%; animation-delay: 0s; }
+.heart-2 { top: 20%; right: 15%; animation-delay: 1s; }
+.heart-3 { top: 60%; left: 20%; animation-delay: 2s; }
+.heart-4 { top: 70%; right: 10%; animation-delay: 3s; }
+.heart-5 { top: 40%; left: 5%; animation-delay: 4s; }
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-30rpx) rotate(5deg);
+    opacity: 0.6;
+  }
+}
+
+/* 主要内容 */
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.content.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Logo样式 */
+.logo-wrapper {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+}
+
+.logo-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 107, 107, 0.2);
+}
+
+.ring-1 {
+  width: 200rpx;
+  height: 200rpx;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+.ring-2 {
+  width: 240rpx;
+  height: 240rpx;
+  border-color: rgba(255, 107, 107, 0.1);
+  animation: pulse-ring 2s ease-out infinite;
+  animation-delay: 0.5s;
+}
+
+.logo {
+  font-size: 100rpx;
+  z-index: 1;
+  animation: gentle-bounce 2s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+@keyframes gentle-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+/* 标题样式 */
+.title-wrapper {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.title {
+  display: block;
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #FF6B6B;
+  margin-bottom: 16rpx;
+  text-shadow: 0 4rpx 8rpx rgba(255, 107, 107, 0.2);
+  letter-spacing: 8rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: #999;
+  letter-spacing: 4rpx;
+}
+
+/* 甜言蜜语 */
+.love-message {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 24rpx 40rpx;
+  border-radius: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255, 107, 107, 0.1);
+  margin-top: 40rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+.message-text {
+  font-size: 26rpx;
+  color: #FF6B6B;
+  font-style: italic;
+}
+
+/* 底部 */
+.footer {
+  position: absolute;
+  bottom: 80rpx;
+  opacity: 0;
+  transform: translateY(20rpx);
+  transition: all 0.6s ease 0.5s;
+}
+
+.footer.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: #CCC;
+  letter-spacing: 2rpx;
+}

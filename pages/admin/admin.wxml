@@ -1,0 +1,25 @@
+<view class="admin-container">
+  <view class="admin-header">
+    <text class="title">菜品管理</text>
+    <button class="add-btn" bindtap="onAddDish">+ 添加菜品</button>
+  </view>
+  
+  <view class="category-section">
+    <view class="section-title">分类管理</view>
+    <button class="manage-btn" bindtap="onManageCategories">管理分类</button>
+  </view>
+  
+  <view class="dishes-section">
+    <view class="section-title">菜品列表</view>
+    <view class="dishes-list">
+      <block wx:if="{{dishes.length > 0}}">
+        <view wx:for="{{dishes}}" wx:key="_id" class="dish-item">
+          <!-- TODO: 菜品管理卡片 -->
+        </view>
+      </block>
+      <view wx:else class="empty-state">
+        <text>暂无菜品，点击添加</text>
+      </view>
+    </view>
+  </view>
+</view>

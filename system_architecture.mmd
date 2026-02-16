@@ -1,0 +1,88 @@
+```mermaid
+graph TB
+    subgraph UserLayer["👤 用户层"]
+        GF["女朋友<br/>管理员/消费者"]
+    end
+
+    subgraph WechatMiniProgram["📱 微信小程序层"]
+        subgraph Pages["📄 页面模块"]
+            Splash["启动页<br/>Splash"]
+            Menu["菜单首页<br/>Menu"]
+            DishDetail["菜品详情<br/>DishDetail"]
+            Cart["购物车<br/>Cart"]
+            Order["订单页<br/>Order"]
+            Admin["管理后台<br/>Admin"]
+        end
+        
+        subgraph Components["🧩 复用组件"]
+            DishCard["菜品卡片<br/>DishCard"]
+            CategoryTab["分类标签<br/>CategoryTab"]
+            CartBar["购物车悬浮栏<br/>CartBar"]
+            PriceTag["价格标签<br/>PriceTag"]
+        end
+        
+        subgraph StateManagement["🔄 状态管理"]
+            GlobalState["全局状态<br/>App State"]
+            CartState["购物车状态<br/>Cart State"]
+            UserMode["用户模式<br/>Mode: Admin/Consumer"]
+        end
+    end
+
+    subgraph CloudServices["☁️ 微信云服务层"]
+        subgraph CloudFunctions["⚡ 云函数"]
+            DishFuncs["菜品函数<br/>dishes"]
+            OrderFuncs["订单函数<br/>orders"]
+            UploadFuncs["上传函数<br/>upload"]
+        end
+        
+        subgraph Database["💾 云数据库"]
+            DishesCollection["dishes<br/>菜品集合"]
+            OrdersCollection["orders<br/>订单集合"]
+        end
+        
+        subgraph Storage["🖼️ 云存储"]
+            DishImages["菜品图片"]
+        end
+    end
+
+    subgraph RitualLayer["✨ 仪式感层"]
+        LaunchAnim["启动动画"]
+        MicroInteractions["微交互动效"]
+        SuccessCelebration["下单庆祝"]
+        LoveMessages["专属文案"]
+    end
+
+    %% 数据流与调用关系
+    GF --> |"打开小程序"| Splash
+    Splash --> |"初始化完成"| Menu
+    
+    Menu --> |"点击卡片"| DishDetail
+    Menu --> |"管理入口"| Admin
+    DishDetail --> |"加入购物车"| CartState
+    DishDetail --> |"返回"| Menu
+    
+    CartState --> |"更新数量/删除"| Cart
+    Cart --> |"去结算"| Order
+    Order --> |"确认下单"| OrderFuncs
+    
+    Admin --> |"增删改菜品"| DishFuncs
+    Admin --> |"上传图片"| UploadFuncs
+    
+    DishFuncs --> |"读写"| DishesCollection
+    OrderFuncs --> |"读写"| OrdersCollection
+    UploadFuncs --> |"存储"| DishImages
+    
+    DishFuncs --> |"返回数据"| Menu
+    DishFuncs --> |"返回数据"| DishDetail
+    
+    Menu -.->|"使用"| DishCard
+    Menu -.->|"使用"| CategoryTab
+    Cart -.->|"使用"| CartBar
+    
+    GlobalState -.->|"管理"| UserMode
+    GlobalState -.->|"管理"| CartState
+    
+    RitualLayer -.->|"注入"| Splash
+    RitualLayer -.->|"注入"| Menu
+    RitualLayer -.->|"注入"| Order
+```

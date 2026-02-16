@@ -1,0 +1,10 @@
+.container { padding: 0; }
+.dish-image { width: 100%; height: 500rpx; }
+.info-section { padding: 30rpx; }
+.name { font-size: 40rpx; font-weight: bold; display: block; }
+.desc { color: #666; margin-top: 16rpx; display: block; }
+.price-row { margin-top: 24rpx; }
+.price { color: #FF6B6B; font-size: 48rpx; font-weight: bold; }
+.quantity-section { display: flex; justify-content: space-between; align-items: center; padding: 30rpx; border-top: 1rpx solid #eee; }
+.quantity-control { display: flex; align-items: center; gap: 20rpx; }
+.add-btn { margin: 30rpx; background: #FF6B6B; color: white; border-radius: 40rpx; }

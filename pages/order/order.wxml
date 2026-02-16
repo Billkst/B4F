@@ -1,0 +1,18 @@
+<view class="order-container">
+  <view class="order-tabs">
+    <view class="tab {{currentTab === 'all' ? 'active' : ''}}" bindtap="onTabChange" data-tab="all">全部</view>
+    <view class="tab {{currentTab === 'pending' ? 'active' : ''}}" bindtap="onTabChange" data-tab="pending">待处理</view>
+    <view class="tab {{currentTab === 'completed' ? 'active' : ''}}" bindtap="onTabChange" data-tab="completed">已完成</view>
+  </view>
+  
+  <view class="order-list">
+    <block wx:if="{{orders.length > 0}}">
+      <view wx:for="{{orders}}" wx:key="_id" class="order-item" bindtap="onOrderDetail">
+        <!-- TODO: 订单卡片 -->
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <text>暂无订单</text>
+    </view>
+  </view>
+</view>

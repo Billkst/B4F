@@ -1,0 +1,59 @@
+/** @file components/dish-card/dish-card.wxss
+ * @desc 菜品卡片组件样式
+ * @author AI_Architect
+ * @date 2026-02-16
+ */
+
+.dish-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.dish-image {
+  width: 100%;
+  height: 300rpx;
+}
+
+.dish-info {
+  padding: 20rpx;
+}
+
+.dish-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.dish-desc {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.dish-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dish-price {
+  font-size: 36rpx;
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+.add-btn {
+  width: 56rpx;
+  height: 56rpx;
+  background-color: #ff6b6b;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+}

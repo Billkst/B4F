@@ -1,0 +1,58 @@
+/** @file components/cart-bar/cart-bar.wxss
+ * @desc 购物车悬浮栏组件样式
+ * @author AI_Architect
+ * @date 2026-02-16
+ */
+
+.cart-bar {
+  position: fixed;
+  left: 30rpx;
+  right: 30rpx;
+  bottom: 30rpx;
+  background-color: #333;
+  border-radius: 50rpx;
+  padding: 20rpx 30rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.cart-icon {
+  position: relative;
+  margin-right: 20rpx;
+}
+
+.icon {
+  font-size: 48rpx;
+}
+
+.badge {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  background-color: #ff6b6b;
+  color: #fff;
+  font-size: 20rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-info {
+  flex: 1;
+}
+
+.total-price {
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.checkout-hint {
+  color: #ff6b6b;
+  font-size: 28rpx;
+}

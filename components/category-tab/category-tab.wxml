@@ -1,0 +1,19 @@
+/** @file components/category-tab/category-tab.wxml
+ * @desc 分类标签组件模板
+ * @author AI_Architect
+ * @date 2026-02-16
+ */
+
+<scroll-view class="category-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+  <view class="category-list">
+    <view 
+      wx:for="{{categories}}" 
+      wx:key="*this"
+      class="category-item {{item === activeCategory ? 'active' : ''}}"
+      data-category="{{item}}"
+      bindtap="onSelect"
+    >
+      {{item}}
+    </view>
+  </view>
+</scroll-view>

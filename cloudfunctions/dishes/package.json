@@ -1,0 +1,7 @@
+{
+  "name": "dishes",
+  "version": "1.0.0",
+  "description": "菜品相关云函数",
+  "main": "index.js",
+  "dependencies": {}
+}
